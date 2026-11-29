@@ -17,10 +17,10 @@
 ## 🚀 Platforms
 
 ### 🎮 [PlayStation 4 (`picoplay-ps4`)](https://github.com/birth1mark/picoplay-ps4)
-- **Engine**: C++17 with OpenOrbis Toolchain & SDL2 software framebuffer blitter.
-- **Performance**: Rock-solid 60 FPS with hardware VSYNC synchronization (`sceVideoOutSubmitFlip` + `sceKernelWaitEqueue`) and custom `-O2` scanline integer scaler (< 0.3 ms per frame).
+- **Engine**: C++17 with OpenOrbis Toolchain & custom `-O2` direct VideoOut scanline blitter (< 0.3 ms/frame, rock-solid 60 FPS).
+- **Sofa Features (`v1.1.0`)**: Local **2-Player DualShock 4** multiplayer, **Quick Save / Quick Load** states (Eris persistence), **CRT Scanlines & Retro Arcade Bezel** (`L1 + △` or Pause Menu), **Favorites** (`▲` star / `▼` filter), and **Live Lexaloffle BBS Search**.
 - **Control Innovations**: Direct DualShock 4 touchpad & right stick mouse cursor emulation (`stat(32)`, `stat(33)`, `stat(34)`) for mouse-driven games like *Slipways*.
-- **Deployment**: Single Fake PKG (`picoplay-ps4.pkg`) installable via GoldHEN Package Installer.
+- **Deployment**: Single Fake PKG (`picoplay-ps4.pkg`, Title ID `PPLA00008`) installable via GoldHEN Package Installer or [PKG-Zone](https://pkg-zone.com/details/PPLA00008).
 
 ### 📱 [Android (`picoplay-android`)](https://github.com/birth1mark/picoplay-android)
 - **Engine**: Native NDK C++ core with SDL2 Android backend.
