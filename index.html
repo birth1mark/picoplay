@@ -723,6 +723,45 @@
     .footer-col ul li a:hover {
       color: var(--p8-yellow);
     }
+    .footer-col ul li .foot-email {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .footer-col ul li .foot-email:hover {
+      color: var(--p8-yellow);
+    }
+    .footer-col ul li .foot-email:focus-visible {
+      outline: 2px solid var(--p8-yellow);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    #contact-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      background: #f8fafc;
+      color: #07070b;
+      border: 1px solid var(--p8-yellow);
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 5px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #contact-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
     .footer-bottom {
       text-align: center;
       padding-top: 24px;
@@ -1105,7 +1144,7 @@
           <h5>Community</h5>
           <ul>
             <li><a href="https://birth1mark.com/" target="_blank" rel="noopener">birth1mark.com</a></li>
-            <li><a href="mailto:hi@birth1mark.com">hi@birth1mark.com</a></li>
+            <li><button type="button" class="foot-email" data-contact>Email (copy)</button></li>
             <li><a href="https://github.com/birth1mark" target="_blank" rel="noopener">GitHub Profile (@birth1mark)</a></li>
             <li><a href="https://birth1mark.itch.io" target="_blank" rel="noopener">itch.io Profile</a></li>
             <li><a href="https://donate.stripe.com/14AfZh8sC6bagMa0dte3e00" target="_blank" rel="noopener" style="color: #fbbf24;">☕ Buy me a coffee</a></li>
@@ -1136,6 +1175,39 @@
         document.getElementById('panel-android').classList.add('active');
       }
     }
+
+    (() => {
+      const decodeEmail = () =>
+        atob("aGk=") + String.fromCharCode(64) + atob("YmlydGgxbWFyay5jb20=");
+
+      const showToast = (msg) => {
+        let toast = document.getElementById("contact-toast");
+        if (!toast) {
+          toast = document.createElement("div");
+          toast.id = "contact-toast";
+          toast.setAttribute("role", "status");
+          toast.setAttribute("aria-live", "polite");
+          document.body.appendChild(toast);
+        }
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toast._hideTimer);
+        toast._hideTimer = setTimeout(() => toast.classList.remove("show"), 3500);
+      };
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-contact]");
+        if (!btn) return;
+        const addr = decodeEmail();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(
+            () => showToast("Email copied: " + addr),
+            () => {}
+          );
+        }
+        window.location.href = atob("bWFpbHRvOg==") + addr;
+      });
+    })();
   </script>
 </body>
 </html>
