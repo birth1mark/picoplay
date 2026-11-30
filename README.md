@@ -64,7 +64,7 @@ picoplay/
 
 ## 📄 License & Disclaimer
 
-Maintained by **[birth1mark](https://github.com/birth1mark)** ([birth1mark.com](https://birth1mark.com/) | [hi@birth1mark.com](mailto:hi@birth1mark.com)).  
+Maintained by **[birth1mark](https://github.com/birth1mark)** ([birth1mark.com](https://birth1mark.com/)).  
 ☕ **Support**: If you love PicoPlay on PS4 or Android, consider [buying me a coffee](https://donate.stripe.com/14AfZh8sC6bagMa0dte3e00) to help fund development and maintenance!
 
 *Disclaimer: PICO-8 is a registered trademark of Lexaloffle Games. PicoPlay is an independent open-source recreation and is not affiliated with or endorsed by Lexaloffle Games.*
